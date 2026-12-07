@@ -5,14 +5,14 @@ requires-python = ">=3.14"
 dependencies = [
     "html2text==2025.4.15",
     "sqlite-vec==0.1.9",
-    "watchdog==7.1.0",
+    "watchdog==7.1.1",
     "tenacity==9.2.1",
     # Official OpenAI SDK for the operator-supplied OpenAI-compatible
     # ``/v1/embeddings`` endpoint. Operator-supplied compat servers
     # (LM Studio / vLLM / TEI / DeepInfra / OpenRouter)
     # target the SDK as their reference client by design, so pointing
     # the SDK at them via ``base_url`` is the supported path.
-    "openai==3.46.0",
+    "openai==3.60.0",
     # Real BPE tokenizer for chunk-size estimation. Counting chunk tokens
     # with a char-count heuristic undercounts CJK / URL / Base64 / code
     # text by 4-6×, producing chunks that blow past the embed model's
@@ -27,10 +27,10 @@ dependencies = [
     # than crashing the indexer.
     "pypdf==6.21.4",               # digital PDF text layer
     "cryptography==50.0.2",        # pypdf AES decryption (owner-password-only PDFs)
-    "pdf2image==1.17.0",           # render PDF pages → PIL.Image (needs Poppler)
+    "pdf2image==1.17.1",           # render PDF pages → PIL.Image (needs Poppler)
     "pytesseract==0.3.13",         # OCR via Tesseract binary
     "pillow==13.0.0",            # image loading + EXIF rotation for OCR
-    "pillow-heif==1.8.1",          # HEIC/HEIF opener for Pillow (bundles libheif + libde265)
+    "pillow-heif==1.9.0",          # HEIC/HEIF opener for Pillow (bundles libheif + libde265)
     "python-docx==1.2.0",          # DOCX paragraph + table walk
     "openpyxl==3.1.5",             # XLSX read-only workbook walk
     "python-pptx==1.0.2",          # PPTX slide shape + notes walk
@@ -43,7 +43,7 @@ dependencies = [
 dev = [
     # httpx2 is only imported by tests (transport stubs for the openai
     # SDK); the runtime gets it transitively via openai.
-    "httpx2==2.16.0",
+    "httpx2==2.17.0",
     "mypy==2.4.1",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
